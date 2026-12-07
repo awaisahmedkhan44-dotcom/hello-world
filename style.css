@@ -114,7 +114,7 @@ footer {
 }
 .card-image img {
     width: 100%;
-    height: 500px;
+    height: 200px;
     object-fit:  cover;
     display: block;
 }
