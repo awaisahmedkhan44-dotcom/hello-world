@@ -29,3 +29,52 @@ const projects = [
         link: "#contact"
     }
 ];
+const projectContainer = document.querySelector("#project-container");
+
+function displayProjects(projectList) {
+
+    // Clear previous project cards
+    projectContainer.innerHTML = "";
+
+    // Check if there are no projects
+    if (projectList.length === 0) {
+        projectContainer.innerHTML = "<p>No projects found.</p>";
+        return;
+    }
+
+    // Loop through every project
+    projectList.forEach(function(project) {
+
+        // Create a new article element
+        const card = document.createElement("article");
+
+        // Add CSS class
+        card.classList.add("project-card");
+
+        // Add project information
+        card.innerHTML = `
+            <div class="card-image">
+                <img src="${project.imageURL}" alt="${project.title}">
+
+                <span class="category-badge">
+                    ${project.category}
+                </span>
+            </div>
+
+            <div class="card-content">
+                <h3>${project.title}</h3>
+
+                <p>${project.description}</p>
+
+                <a href="${project.link}" class="project-button">
+                    View Project
+                </a>
+            </div>
+        `;
+
+        // Insert card into HTML container
+        projectContainer.appendChild(card);
+
+    });
+}
+displayProjects(projects);
