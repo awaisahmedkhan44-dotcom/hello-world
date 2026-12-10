@@ -78,3 +78,28 @@ function displayProjects(projectList) {
     });
 }
 displayProjects(projects);
+const searchInput = document.querySelector("#search-input");
+searchInput.addEventListener("input", function() {
+
+    // Get the search text
+    const searchValue = searchInput.value.toLowerCase().trim();
+
+    // Filter projects
+    const filteredProjects = projects.filter(function(project) {
+
+        return (
+            project.title.toLowerCase().includes(searchValue) ||
+            project.description.toLowerCase().includes(searchValue) ||
+            project.category.toLowerCase().includes(searchValue)
+        );
+
+    });
+
+    // Debugging information
+    console.log("Search value:", searchValue);
+    console.log("Filtered projects:", filteredProjects);
+
+    // Display matching projects
+    displayProjects(filteredProjects);
+
+});
